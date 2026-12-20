@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Noise Tape — Aerial Films & Visual Stories from Egypt</title>
+<title>Noise Tape — Drone Films & Visual Stories from Egypt</title>
 <meta name="description" content="Noise Tape: drone cinematography, brand films and event coverage across Egypt.">
-<meta property="og:title" content="Noise Tape — Aerial Films from Egypt">
+<meta property="og:title" content="Noise Tape — Drone Films from Egypt">
 <meta property="og:image" content="m/hero-luxor.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Cinematic dark, one look. Full-bleed viewfinder hero, then quiet editorial grid. */
 :root{
@@ -14,6 +14,7 @@
   --line:rgba(241,239,234,.12); --rec:#E5432F; --gold:#D6B27A;
   --display:"Archivo","Arial Narrow",Arial,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --grot:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --gut:max(20px,env(safe-area-inset-left,0px));
 }
@@ -63,7 +64,7 @@ a{color:inherit}
 .hero-copy{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,110px);z-index:3}
 .hero-copy .kick{color:rgba(241,239,234,.85);margin-bottom:18px}
 .hero-copy h1,.hero-copy p,.hero-copy .kick{text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero-copy h1{margin:0;font-size:clamp(40px,7.2vw,104px);max-width:14ch;text-wrap:balance}
+.hero-copy h1{margin:0;font-family:var(--grot);font-stretch:normal;font-weight:600;letter-spacing:-.01em;line-height:1.05;font-size:clamp(19px,4.1vw,58px);white-space:nowrap}
 .hero-copy p{margin:20px 0 0;max-width:46ch;color:rgba(241,239,234,.78);font-size:clamp(15px,1.4vw,18px)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 @media (max-width:640px){.hud{left:24px;right:24px}.hud .hide-s,.geo{display:none}.cross{display:none}}
@@ -135,7 +136,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* contact */
 .contact{padding-block:clamp(90px,12vw,170px) clamp(60px,8vw,110px);border-top:1px solid var(--line);margin-top:clamp(80px,10vw,140px)}
-.contact h2{margin:0 0 22px;font-size:clamp(40px,7vw,104px);max-width:12ch}
+.contact h2{margin:0 0 22px;font-family:var(--grot);font-stretch:normal;font-weight:600;letter-spacing:-.01em;line-height:1.05;font-size:clamp(30px,4.4vw,60px);max-width:16ch;text-wrap:balance}
 .contact p{margin:0;color:var(--muted);max-width:48ch}
 .crow{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .cinfo{display:flex;flex-wrap:wrap;gap:14px 48px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
@@ -175,7 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 (function(){
 const IG="https://www.instagram.com/";
 const SECTIONS=[
- {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Aerial films for brands, agencies and real-estate launches across the North Coast and Cairo."},
+ {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Drone films for brands, agencies and real-estate launches across the North Coast and Cairo."},
  {id:"events",label:"Events",eyebrow:"Nights, festivals & club days",title:"Events",blurb:"Concerts, beach parties and club events, filmed from the crowd and from the air."},
  {id:"nightlife",label:"Nightlife parties @sahel",eyebrow:"Folder",title:"Nightlife parties @sahel",blurb:"Big summer nights on the North Coast, from the dance floor and from the drone.",folder:true,cover:"m/solbeach-poster.jpg"},
  {id:"andme",label:"&ME - Marassi",eyebrow:"Folder · 33 photos · August 2025",title:"&ME - Marassi",blurb:"The &ME set in Marassi, from golden hour to the last track: stage, crowd and drone shots.",folder:true,album:true,cover:"m/andme/andme-01-t.jpg"},
@@ -194,7 +195,7 @@ const ITEMS=[
  {id:"alamein",cat:"commercial",code:"reel/DZxk1JKCgKo",title:"New Alamein City",who:"Client: Counsel Masters",place:"New Alamein",geo:"30.83°N 28.95°E",date:"Jun 2026",...V("alamein")},
  {id:"emaar",cat:"commercial",title:"Belle Vie, The Beauty of Everyday Life",who:"Client: Emaar Misr",place:"Belle Vie, West Cairo",geo:"",date:"2026",...V("emaar")},
  {id:"poseidon2",cat:"commercial",code:"reel/DUi8HlBgpNq",title:"Poseidon at Marassi",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",...V("poseidon2")},
- {id:"poseidon1",cat:"commercial",title:"Poseidon, Aerial Identity",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",...V("poseidon1")},
+ {id:"poseidon1",cat:"commercial",title:"Poseidon, Drone Identity",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",...V("poseidon1")},
  {id:"gonorth",cat:"commercial",title:"North Square, Go North",who:"Client: Counsel Masters",place:"New Alamein",geo:"30.83°N 28.95°E",date:"2024",...V("gonorth")},
  {id:"northsq",cat:"commercial",title:"North Square Opening Night",who:"Client: Counsel Masters",place:"New Alamein",geo:"30.83°N 28.95°E",date:"2024",...V("northsq")},
  {id:"marassinight",cat:"commercial",title:"Marassi by Night",who:"Client: Emaar Misr",place:"Marassi",geo:"30.98°N 28.74°E",date:"2025",...V("marassinight")},
@@ -307,7 +308,7 @@ function render(){
     <div class="hud mono"><span class="rec"><b></b>REC<span class="tc" id="tc">00:00:00:00</span></span><span class="hide-s">4K · 24 FPS · ISO 100</span></div>
     <span class="cross"></span><span class="geo mono">Luxor · 25.69°N 32.64°E</span></div>
    <div class="hero-copy wrap"><div class="kick mono">Drone · Film · Photo — Egypt</div>
-    <h1 class="disp">Aerial films &amp; visual stories</h1>
+    <h1 class="disp">Drone films &amp; visual stories</h1>
     <p>Cinematic drone work, brand films and event coverage for developers, hospitality brands and agencies across Egypt.</p>
     <div class="hero-cta"><a class="btn solid" href="#work">View work</a><a class="btn line" href="#contact">Book a shoot</a></div></div>
   </section>
