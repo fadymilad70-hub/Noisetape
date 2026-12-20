@@ -153,6 +153,23 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted)}
 .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-img figcaption{position:absolute;left:12px;bottom:10px;color:var(--onmedia);background:rgba(0,0,0,.35);padding:4px 8px;border-radius:3px;backdrop-filter:blur(4px)}
 @media (max-width:640px){.hero-img{aspect-ratio:4/3}}
+.folders{padding-block:46px 8px}
+.fwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.fcard{display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-width:0}
+.fcard:hover{border-color:var(--nile)}
+.fstack{position:relative;display:block;aspect-ratio:16/10;max-width:100%}
+.fstack img{position:absolute;width:62%;height:86%;object-fit:cover;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:transform .35s ease}
+.fstack .fs0{left:19%;top:7%;z-index:3}
+.fstack .fs1{left:4%;top:11%;transform:rotate(-6deg);z-index:2}
+.fstack .fs2{right:4%;top:11%;transform:rotate(6deg);z-index:1}
+.fcard:hover .fs1{transform:rotate(-10deg) translateX(-6px)}.fcard:hover .fs2{transform:rotate(10deg) translateX(6px)}
+.fmeta{display:flex;flex-direction:column;gap:4px}
+.fmeta .mono{color:var(--nile)}
+.fmeta strong{font-family:var(--display);font-size:28px;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.fopen{color:var(--muted);font-size:13px;font-weight:600}
+.albdesc{max-width:1240px;margin:-6px auto 16px;color:var(--muted)}
+.albov .grid{max-width:1240px;margin:0 auto}
+.albov .grid.c2{max-width:820px;margin:0 auto 0 max(0px,calc((100% - 1240px)/2))}
 .folder{display:flex;flex-direction:column;gap:12px}
 .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:16/8;max-width:100%}
 .fgrid .ab{margin:0;height:100%;position:relative}
@@ -189,8 +206,8 @@ const IG="https://www.instagram.com/";
 const SECTIONS=[
  {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Aerial films for brands, agencies and real-estate launches across the North Coast and Cairo."},
  {id:"events",label:"Events",eyebrow:"Nights, festivals & club days",title:"Events",blurb:"Concerts, beach parties and club events, filmed from the crowd and from the air."},
- {id:"nightlife",label:"Nightlife parties @sahel",eyebrow:"Folder · 2 videos",title:"Nightlife parties @sahel",blurb:"Big summer nights on the North Coast, from the dance floor and from the drone.",folder:true},
- {id:"andme",label:"&ME - Marassi 2025",eyebrow:"Folder · 33 photos · August 2025",title:"&ME - Marassi 2025",blurb:"The &ME set in Marassi, from golden hour to the last track: stage, crowd and drone shots.",album:true},
+ {id:"nightlife",label:"Nightlife parties @sahel",eyebrow:"Folder · 2 videos",title:"Nightlife parties @sahel",blurb:"Big summer nights on the North Coast, from the dance floor and from the drone.",folder:true,cover:"m/solbeach-poster.jpg"},
+ {id:"andme",label:"&ME - Marassi",eyebrow:"Folder · 33 photos · August 2025",title:"&ME - Marassi",blurb:"The &ME set in Marassi, from golden hour to the last track: stage, crowd and drone shots.",folder:true,album:true,cover:"m/andme/andme-01-t.jpg"},
  {id:"upper",label:"Luxor & Aswan",eyebrow:"Upper Egypt · drone series",title:"Luxor & Aswan",blurb:"Feluccas, temples and Nile cruisers, filmed along the river from Luxor to Kom Ombo."},
  {id:"alex",label:"Alexandria",eyebrow:"Mediterranean · drone series · 2024",title:"Alexandria",blurb:"The Corniche, the Bibliotheca and Stanley Bridge, filmed from above in October and November 2024."},
  {id:"aerial",label:"Egypt from above",eyebrow:"Landmarks & cities",title:"Egypt From Above",blurb:"The Pyramids, New Alamein, the Fayoum desert and the railways Egypt is building next."},
@@ -222,39 +239,39 @@ const ITEMS=[
  {id:"solbeach",cat:"nightlife",title:"&ME at Sol Beach",who:"Concert coverage",place:"North Coast",geo:"",date:"2025",...V("solbeach")},
  {id:"djnight",cat:"events",title:"Beach Party Night",who:"Event coverage",place:"North Coast",geo:"",date:"2025",...V("djnight")},
  {id:"festival",cat:"nightlife",title:"Night Festival from Above",who:"Drone event coverage",place:"North Coast",geo:"",date:"2025",...V("festival")},
- {id:"andme-01",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 1 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-01-t.jpg",big:"m/andme/andme-01.jpg"},
- {id:"andme-02",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 2 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-02-t.jpg",big:"m/andme/andme-02.jpg"},
- {id:"andme-03",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 3 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-03-t.jpg",big:"m/andme/andme-03.jpg"},
- {id:"andme-04",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 4 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-04-t.jpg",big:"m/andme/andme-04.jpg"},
- {id:"andme-05",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 5 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-05-t.jpg",big:"m/andme/andme-05.jpg"},
- {id:"andme-06",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 6 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-06-t.jpg",big:"m/andme/andme-06.jpg"},
- {id:"andme-07",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 7 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-07-t.jpg",big:"m/andme/andme-07.jpg"},
- {id:"andme-08",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 8 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-08-t.jpg",big:"m/andme/andme-08.jpg"},
- {id:"andme-09",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 9 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-09-t.jpg",big:"m/andme/andme-09.jpg"},
- {id:"andme-10",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 10 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-10-t.jpg",big:"m/andme/andme-10.jpg"},
- {id:"andme-11",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 11 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-11-t.jpg",big:"m/andme/andme-11.jpg"},
- {id:"andme-12",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 12 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-12-t.jpg",big:"m/andme/andme-12.jpg"},
- {id:"andme-13",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 13 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-13-t.jpg",big:"m/andme/andme-13.jpg"},
- {id:"andme-14",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 14 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-14-t.jpg",big:"m/andme/andme-14.jpg"},
- {id:"andme-15",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 15 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-15-t.jpg",big:"m/andme/andme-15.jpg"},
- {id:"andme-16",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 16 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-16-t.jpg",big:"m/andme/andme-16.jpg"},
- {id:"andme-17",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 17 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-17-t.jpg",big:"m/andme/andme-17.jpg"},
- {id:"andme-18",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 18 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-18-t.jpg",big:"m/andme/andme-18.jpg"},
- {id:"andme-19",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 19 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-19-t.jpg",big:"m/andme/andme-19.jpg"},
- {id:"andme-20",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 20 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-20-t.jpg",big:"m/andme/andme-20.jpg"},
- {id:"andme-21",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 21 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-21-t.jpg",big:"m/andme/andme-21.jpg"},
- {id:"andme-22",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 22 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-22-t.jpg",big:"m/andme/andme-22.jpg"},
- {id:"andme-23",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 23 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-23-t.jpg",big:"m/andme/andme-23.jpg"},
- {id:"andme-24",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 24 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-24-t.jpg",big:"m/andme/andme-24.jpg"},
- {id:"andme-25",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 25 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-25-t.jpg",big:"m/andme/andme-25.jpg"},
- {id:"andme-26",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 26 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-26-t.jpg",big:"m/andme/andme-26.jpg"},
- {id:"andme-27",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 27 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-27-t.jpg",big:"m/andme/andme-27.jpg"},
- {id:"andme-28",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 28 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-28-t.jpg",big:"m/andme/andme-28.jpg"},
- {id:"andme-29",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 29 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-29-t.jpg",big:"m/andme/andme-29.jpg"},
- {id:"andme-30",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 30 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-30-t.jpg",big:"m/andme/andme-30.jpg"},
- {id:"andme-31",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 31 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-31-t.jpg",big:"m/andme/andme-31.jpg"},
- {id:"andme-32",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 32 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-32-t.jpg",big:"m/andme/andme-32.jpg"},
- {id:"andme-33",cat:"andme",album:true,title:"&ME - Marassi 2025",who:"Photo 33 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-33-t.jpg",big:"m/andme/andme-33.jpg"},
+ {id:"andme-01",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 1 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-01-t.jpg",big:"m/andme/andme-01.jpg"},
+ {id:"andme-02",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 2 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-02-t.jpg",big:"m/andme/andme-02.jpg"},
+ {id:"andme-03",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 3 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-03-t.jpg",big:"m/andme/andme-03.jpg"},
+ {id:"andme-04",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 4 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-04-t.jpg",big:"m/andme/andme-04.jpg"},
+ {id:"andme-05",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 5 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-05-t.jpg",big:"m/andme/andme-05.jpg"},
+ {id:"andme-06",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 6 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-06-t.jpg",big:"m/andme/andme-06.jpg"},
+ {id:"andme-07",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 7 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-07-t.jpg",big:"m/andme/andme-07.jpg"},
+ {id:"andme-08",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 8 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-08-t.jpg",big:"m/andme/andme-08.jpg"},
+ {id:"andme-09",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 9 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-09-t.jpg",big:"m/andme/andme-09.jpg"},
+ {id:"andme-10",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 10 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-10-t.jpg",big:"m/andme/andme-10.jpg"},
+ {id:"andme-11",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 11 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-11-t.jpg",big:"m/andme/andme-11.jpg"},
+ {id:"andme-12",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 12 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-12-t.jpg",big:"m/andme/andme-12.jpg"},
+ {id:"andme-13",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 13 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-13-t.jpg",big:"m/andme/andme-13.jpg"},
+ {id:"andme-14",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 14 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-14-t.jpg",big:"m/andme/andme-14.jpg"},
+ {id:"andme-15",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 15 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-15-t.jpg",big:"m/andme/andme-15.jpg"},
+ {id:"andme-16",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 16 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-16-t.jpg",big:"m/andme/andme-16.jpg"},
+ {id:"andme-17",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 17 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-17-t.jpg",big:"m/andme/andme-17.jpg"},
+ {id:"andme-18",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 18 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-18-t.jpg",big:"m/andme/andme-18.jpg"},
+ {id:"andme-19",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 19 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-19-t.jpg",big:"m/andme/andme-19.jpg"},
+ {id:"andme-20",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 20 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-20-t.jpg",big:"m/andme/andme-20.jpg"},
+ {id:"andme-21",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 21 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-21-t.jpg",big:"m/andme/andme-21.jpg"},
+ {id:"andme-22",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 22 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-22-t.jpg",big:"m/andme/andme-22.jpg"},
+ {id:"andme-23",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 23 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-23-t.jpg",big:"m/andme/andme-23.jpg"},
+ {id:"andme-24",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 24 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-24-t.jpg",big:"m/andme/andme-24.jpg"},
+ {id:"andme-25",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 25 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-25-t.jpg",big:"m/andme/andme-25.jpg"},
+ {id:"andme-26",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 26 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-26-t.jpg",big:"m/andme/andme-26.jpg"},
+ {id:"andme-27",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 27 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-27-t.jpg",big:"m/andme/andme-27.jpg"},
+ {id:"andme-28",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 28 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-28-t.jpg",big:"m/andme/andme-28.jpg"},
+ {id:"andme-29",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 29 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-29-t.jpg",big:"m/andme/andme-29.jpg"},
+ {id:"andme-30",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 30 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-30-t.jpg",big:"m/andme/andme-30.jpg"},
+ {id:"andme-31",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 31 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-31-t.jpg",big:"m/andme/andme-31.jpg"},
+ {id:"andme-32",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 32 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-32-t.jpg",big:"m/andme/andme-32.jpg"},
+ {id:"andme-33",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 33 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-33-t.jpg",big:"m/andme/andme-33.jpg"},
  {id:"nilesail",cat:"upper",code:"reel/DfIqIuci_Dx",title:"Sailing Through History",who:"Feluccas on the Nile",place:"Luxor",geo:"25.69°N 32.64°E",date:"Oct 2026",...V("nile-sail")},
  {id:"temples",cat:"upper",title:"Luxor Temples",who:"Drone reel",place:"Luxor",geo:"25.70°N 32.64°E",date:"Oct 2026",...V("luxor-temples")},
  {id:"komombo",cat:"upper",title:"Kom Ombo on the Nile",who:"Drone reel",place:"Aswan",geo:"24.45°N 32.93°E",date:"Oct 2026",...V("aswan-kom")},
@@ -316,7 +333,7 @@ function render(){
   };
   $("#app").innerHTML=`
   <header class="wrap bar"><a class="logo" href="#top">Noise<span>/</span>Tape</a>
-   <nav>${SECTIONS.map(s=>`<a href="#${s.id}">${s.label}</a>`).join("")}<a href="#contact">Contact</a></nav></header>
+   <nav>${SECTIONS.filter(s=>!s.folder).map(s=>`<a href="#${s.id}">${s.label}</a>`).join("")}<a href="#contact">Contact</a></nav></header>
   <div class="wrap hero" id="top"><div class="vf"><i></i><i></i><i></i><i></i>
    <div class="hud mono"><span class="rec"><b></b>REC</span><span>4K · 24 FPS · ISO 100</span><span>LUXOR · 25.69°N 32.64°E</span></div>
    <h1>Noise <em>Tape</em></h1>
@@ -327,9 +344,9 @@ function render(){
   </div></div>
   <div class="filters"><div class="wrap" role="toolbar" aria-label="Filter work">
    <button class="chip" type="button" data-f="all" aria-pressed="true">All work</button>
-   ${SECTIONS.map(s=>`<button class="chip" type="button" data-f="${s.id}" aria-pressed="false">${s.label}</button>`).join("")}
+   ${SECTIONS.filter(s=>!s.folder).map(s=>`<button class="chip" type="button" data-f="${s.id}" aria-pressed="false">${s.label}</button>`).join("")}
   </div></div>
-  <main>${SECTIONS.map(sec).join("")}</main>
+  <main><section class="wrap folders" id="folders"><div class="cathead"><span class="mono">Folders</span><h2>Collections</h2><p>Full albums and party nights, grouped in one place.</p></div><div class="fwrap">${SECTIONS.filter(s=>s.folder).map(s=>{const n=ITEMS.filter(i=>i.cat===s.id);const v=n.filter(i=>i.prev).length;const th=n.slice(0,3);return `<button class="fcard" type="button" data-folder="${s.id}"><span class="fstack">${th.map((t,i)=>`<img class="fs${i}" src="${esc(t.poster)}" alt="" loading="lazy">`).join("")}</span><span class="fmeta"><span class="mono">${v?v+" videos":n.length+" photos"}</span><strong>${esc(s.title)}</strong><span class="fopen">Open folder →</span></span></button>`}).join("")}</div></section>${SECTIONS.filter(s=>!s.folder).map(sec).join("")}</main>
   <section class="wrap contact" id="contact"><span class="mono" style="color:var(--nile)">Let’s make it happen</span>
    <h2>Book a shoot</h2>
    <p>Drone coverage, brand films and event videos anywhere in Egypt. Send your date, location and what you need.</p>
@@ -342,7 +359,7 @@ function render(){
   <footer><div class="wrap mono">Noise Tape · Drone & video · Egypt</div></footer>`;
   document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const t=b.dataset.copy,lbl=b.textContent;const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent=lbl,1500)};try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("c-phone"));const s=getSelection();s.removeAllRanges();s.addRange(r)})}catch(e){}});
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));document.querySelectorAll("section.cat").forEach(s=>{s.hidden=!(filter==="all"||s.dataset.cat===filter)})});
-  document.querySelectorAll("#app .ab, #app .openall").forEach(b=>b.onclick=()=>b.dataset.album?openAlbum(b.dataset.album):openLB(b.dataset.id));
+  document.querySelectorAll("#app .fcard").forEach(b=>b.onclick=()=>openFolder(b.dataset.folder));
   document.querySelectorAll(".card").forEach(card=>{
     const id=card.dataset.id;const v=card.querySelector("video");const fr=card.querySelector(".frame");
     fr.onclick=()=>openLB(id);
@@ -363,13 +380,15 @@ function preview(card,v){
     new IntersectionObserver(es=>es.forEach(en=>en.intersectionRatio>.75?play():stop()),{threshold:[0,.75]}).observe(fr);
   }
 }
-function openAlbum(cat){
+function openFolder(cat){
   const list=ITEMS.filter(i=>i.cat===cat),sec=SECTIONS.find(s=>s.id===cat);
   const ov=document.createElement("div");ov.className="albov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
-  ov.innerHTML=`<div class="albhead"><div><span class="mono">Folder</span><h3>${esc(sec.title)}</h3></div><button class="x" type="button">Close</button></div><div class="album">${list.map(it=>`<button class="ab" type="button" data-id="${it.id}" aria-label="Open photo"><img src="${esc(it.poster)}" alt="&ME at Marassi, August 2025" loading="lazy"></button>`).join("")}</div>`;
-  const close=()=>{ov.remove();document.body.style.overflow="";document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape"&&!document.querySelector(".lb"))close()};
-  ov.querySelector(".x").onclick=close;ov.querySelectorAll(".ab").forEach(b=>b.onclick=()=>openLB(b.dataset.id));document.addEventListener("keydown",k);
-  document.body.appendChild(ov);document.body.style.overflow="hidden";ov.querySelector(".x").focus();
+  const body=sec.album?`<div class="album">${list.map(it=>`<button class="ab" type="button" data-id="${it.id}" aria-label="Open photo"><img src="${esc(it.poster)}" alt="${esc(sec.title)}" loading="lazy"></button>`).join("")}</div>`:`<div class="grid c2 fvid">${list.map(cardHTML).join("")}</div>`;
+  ov.innerHTML=`<div class="albhead"><div><span class="mono">Folder · ${list.length} ${sec.album?"photos":"videos"}</span><h3>${esc(sec.title)}</h3></div><button class="x" type="button">Close</button></div><p class="albdesc">${esc(sec.blurb)}</p>${body}`;
+  const close=()=>{ov.querySelectorAll("video").forEach(v=>v.pause());ov.remove();document.body.style.overflow="";document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape"&&!document.querySelector(".lb"))close()};
+  ov.querySelector(".x").onclick=close;ov.querySelectorAll(".ab").forEach(b=>b.onclick=()=>openLB(b.dataset.id));
+  ov.querySelectorAll(".card").forEach(card=>{const v=card.querySelector("video");card.querySelector(".frame").onclick=()=>openLB(card.dataset.id);if(v)preview(card,v)});
+  document.addEventListener("keydown",k);document.body.appendChild(ov);document.body.style.overflow="hidden";ov.querySelector(".x").focus();
 }
 function openLB(id){
   const it=ITEMS.find(i=>i.id===id);
