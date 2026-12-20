@@ -168,7 +168,7 @@ const SECTIONS=[
  {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Aerial footage made for brands, agencies and real-estate launches on the North Coast."},
  {id:"upper",label:"Luxor & Aswan",eyebrow:"Upper Egypt · drone series",title:"Luxor & Aswan",blurb:"Feluccas, temples and Nile cruisers, filmed along the river from Luxor to Kom Ombo."},
  {id:"alex",label:"Alexandria",eyebrow:"Mediterranean · drone series · 2024",title:"Alexandria",blurb:"The Corniche, the Bibliotheca and Stanley Bridge, filmed from above in October and November 2024."},
- {id:"aerial",label:"Egypt from above",eyebrow:"Landmarks & cities",title:"Egypt From Above",blurb:"The Pyramids, the Grand Egyptian Museum and the monorail Cairo is building next."},
+ {id:"aerial",label:"Egypt from above",eyebrow:"Landmarks & cities",title:"Egypt From Above",blurb:"The Pyramids, the Fayoum desert at sunset, and the monorail Cairo is building next."},
  {id:"coast",label:"Coast & nature",eyebrow:"Light & water",title:"Coast & Nature",blurb:"Sea, sky and night lights, shot slow and quiet."},
  {id:"misseco",label:"Miss Eco International",eyebrow:"Event coverage · 2024",title:"Miss Eco International",blurb:"Portraits and film from the Miss Eco International 2024 pageant, shot across Egypt."}
 ];
@@ -179,6 +179,7 @@ const V=(k)=>({poster:U(k+"-poster.jpg"),prev:U(k+"-prev.mp4"),full:U(k+"-full.m
 const P=(f)=>({poster:U(f)});
 const ITEMS=[
  {id:"alamein",cat:"commercial",code:"reel/DZxk1JKCgKo",title:"New Alamein City",who:"Client: Counsel Masters",place:"New Alamein",geo:"30.83°N 28.95°E",date:"Jun 2026",...V("alamein")},
+ {id:"emaar",cat:"commercial",title:"Belle Vie, The Beauty of Everyday Life",who:"Client: Emaar Misr",place:"Belle Vie, West Cairo",geo:"",date:"2026",...V("emaar")},
  {id:"poseidon2",cat:"commercial",code:"reel/DUi8HlBgpNq",title:"Poseidon at Marassi",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",...V("poseidon2")},
  {id:"poseidon1",cat:"commercial",code:"reel/DUg2u4rAvu3",title:"Poseidon, Aerial Identity",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",kind:"photo",...P("poseidon1-poster.jpg")},
  {id:"nilesail",cat:"upper",code:"reel/DfIqIuci_Dx",title:"Sailing Through History",who:"Feluccas on the Nile",place:"Luxor",geo:"25.69°N 32.64°E",date:"Oct 2026",...V("nile-sail")},
@@ -196,6 +197,7 @@ const ITEMS=[
  {id:"alex-stanley2",cat:"alex",title:"Stanley, Waves Below",who:"Drone photo",place:"Alexandria",geo:"31.24°N 29.96°E",date:"Nov 2024",kind:"photo",...P("alex-stanley2.jpg")},
  {id:"alex-stanley3",cat:"alex",title:"Stanley at Sunset",who:"Drone photo",place:"Alexandria",geo:"31.24°N 29.96°E",date:"Nov 2024",kind:"photo",...P("alex-stanley3.jpg")},
  {id:"pyramids",cat:"aerial",code:"reel/DXmoYGuAvyZ",title:"Flying Over the History",who:"Pyramids & Grand Egyptian Museum",place:"Giza",geo:"29.98°N 31.13°E",date:"Apr 2026",...V("pyramids")},
+ {id:"fayoum",cat:"aerial",title:"Fayoum Desert Convoy",who:"Drone reel · sunset safari",place:"Fayoum",geo:"29.31°N 30.84°E",date:"2026",...V("fayoum")},
  {id:"monorail1",cat:"aerial",code:"reel/DYxdy4dCDre",title:"Monorail Era Officially Started",who:"Infrastructure",place:"Cairo",geo:"30.04°N 31.24°E",date:"May 2026",...V("monorail1")},
  {id:"monorail2",cat:"aerial",code:"reel/DZj4fu8Cn8c",title:"A New View of Tomorrow",who:"Monorail construction",place:"Cairo",geo:"30.04°N 31.24°E",date:"Jun 2026",...V("monorail2")},
  {id:"marassi",cat:"coast",code:"p/DYZ9W18Ashz",title:"Marassi at Night",who:"Photo series",place:"Marassi",geo:"30.98°N 28.74°E",date:"May 2026",kind:"photo",...P("marassi-poster.jpg")},
@@ -243,7 +245,7 @@ function render(){
    <div class="tag"><p>Visuals with a different perspective. Drone shots and short films from across Egypt.</p>
     <div class="services"><span>Video production</span><span>Creative films</span><span>Drone shots</span></div></div>
    <figure class="hero-img" style="margin-inline:0;margin-bottom:0"><img src="${U("luxor-drone.jpg")}" alt="Sunset over the Nile at Luxor with feluccas and a cruise ship, shot by drone"><figcaption class="mono">The Nile at Luxor · sunset</figcaption></figure>
-   <div class="stats"><div><strong>${reels}</strong><span class="mono">Films & reels</span></div><div><strong>${photos}</strong><span class="mono">Photo works</span></div><div><strong>2</strong><span class="mono">Brand clients</span></div><div><strong>794</strong><span class="mono">Followers</span></div></div>
+   <div class="stats"><div><strong>${reels}</strong><span class="mono">Films & reels</span></div><div><strong>${photos}</strong><span class="mono">Photo works</span></div><div><strong>3</strong><span class="mono">Brand clients</span></div><div><strong>794</strong><span class="mono">Followers</span></div></div>
   </div></div>
   <div class="filters"><div class="wrap" role="toolbar" aria-label="Filter work">
    <button class="chip" type="button" data-f="all" aria-pressed="true">All work</button>
