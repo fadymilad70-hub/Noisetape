@@ -169,6 +169,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted)}
 .fopen{color:var(--muted);font-size:13px;font-weight:600}
 .albdesc{max-width:1240px;margin:-6px auto 16px;color:var(--muted)}
 .albov .grid{max-width:1240px;margin:0 auto}
+.albov .grid.c3{max-width:1240px}
 .albov .grid.c2{max-width:820px;margin:0 auto 0 max(0px,calc((100% - 1240px)/2))}
 .folder{display:flex;flex-direction:column;gap:12px}
 .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:16/8;max-width:100%}
@@ -206,7 +207,7 @@ const IG="https://www.instagram.com/";
 const SECTIONS=[
  {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Aerial films for brands, agencies and real-estate launches across the North Coast and Cairo."},
  {id:"events",label:"Events",eyebrow:"Nights, festivals & club days",title:"Events",blurb:"Concerts, beach parties and club events, filmed from the crowd and from the air."},
- {id:"nightlife",label:"Nightlife parties @sahel",eyebrow:"Folder · 2 videos",title:"Nightlife parties @sahel",blurb:"Big summer nights on the North Coast, from the dance floor and from the drone.",folder:true,cover:"m/solbeach-poster.jpg"},
+ {id:"nightlife",label:"Nightlife parties @sahel",eyebrow:"Folder",title:"Nightlife parties @sahel",blurb:"Big summer nights on the North Coast, from the dance floor and from the drone.",folder:true,cover:"m/solbeach-poster.jpg"},
  {id:"andme",label:"&ME - Marassi",eyebrow:"Folder · 33 photos · August 2025",title:"&ME - Marassi",blurb:"The &ME set in Marassi, from golden hour to the last track: stage, crowd and drone shots.",folder:true,album:true,cover:"m/andme/andme-01-t.jpg"},
  {id:"upper",label:"Luxor & Aswan",eyebrow:"Upper Egypt · drone series",title:"Luxor & Aswan",blurb:"Feluccas, temples and Nile cruisers, filmed along the river from Luxor to Kom Ombo."},
  {id:"alex",label:"Alexandria",eyebrow:"Mediterranean · drone series · 2024",title:"Alexandria",blurb:"The Corniche, the Bibliotheca and Stanley Bridge, filmed from above in October and November 2024."},
@@ -237,7 +238,7 @@ const ITEMS=[
  {id:"awcolympics",cat:"events",title:"Alex West Club Olympics",who:"Client: Alex West Club",place:"Alexandria",geo:"",date:"2024",...V("awcolympics")},
  {id:"beitward",cat:"events",title:"Beit Ward Opening Night",who:"Event coverage · Client: Beit Ward",place:"North Coast",geo:"",date:"2024",...V("beitward")},
  {id:"solbeach",cat:"nightlife",title:"&ME at Sol Beach",who:"Concert coverage",place:"North Coast",geo:"",date:"2025",...V("solbeach")},
- {id:"djnight",cat:"events",title:"Beach Party Night",who:"Event coverage",place:"North Coast",geo:"",date:"2025",...V("djnight")},
+ {id:"djnight",cat:"nightlife",title:"Beach Party Night with Disco Misr",who:"Event coverage",place:"North Coast",geo:"",date:"2025",...V("djnight")},
  {id:"festival",cat:"nightlife",title:"Night Festival from Above",who:"Drone event coverage",place:"North Coast",geo:"",date:"2025",...V("festival")},
  {id:"andme-01",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 1 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-01-t.jpg",big:"m/andme/andme-01.jpg"},
  {id:"andme-02",cat:"andme",album:true,title:"&ME - Marassi",who:"Photo 2 of 33",place:"Marassi",geo:"",date:"Aug 2025",kind:"photo",poster:"m/andme/andme-02-t.jpg",big:"m/andme/andme-02.jpg"},
@@ -383,7 +384,7 @@ function preview(card,v){
 function openFolder(cat){
   const list=ITEMS.filter(i=>i.cat===cat),sec=SECTIONS.find(s=>s.id===cat);
   const ov=document.createElement("div");ov.className="albov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
-  const body=sec.album?`<div class="album">${list.map(it=>`<button class="ab" type="button" data-id="${it.id}" aria-label="Open photo"><img src="${esc(it.poster)}" alt="${esc(sec.title)}" loading="lazy"></button>`).join("")}</div>`:`<div class="grid c2 fvid">${list.map(cardHTML).join("")}</div>`;
+  const body=sec.album?`<div class="album">${list.map(it=>`<button class="ab" type="button" data-id="${it.id}" aria-label="Open photo"><img src="${esc(it.poster)}" alt="${esc(sec.title)}" loading="lazy"></button>`).join("")}</div>`:`<div class="grid ${list.length<3?"c2":"c3"} fvid">${list.map(cardHTML).join("")}</div>`;
   ov.innerHTML=`<div class="albhead"><div><span class="mono">Folder · ${list.length} ${sec.album?"photos":"videos"}</span><h3>${esc(sec.title)}</h3></div><button class="x" type="button">Close</button></div><p class="albdesc">${esc(sec.blurb)}</p>${body}`;
   const close=()=>{ov.querySelectorAll("video").forEach(v=>v.pause());ov.remove();document.body.style.overflow="";document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape"&&!document.querySelector(".lb"))close()};
   ov.querySelector(".x").onclick=close;ov.querySelectorAll(".ab").forEach(b=>b.onclick=()=>openLB(b.dataset.id));
