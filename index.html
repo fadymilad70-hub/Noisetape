@@ -165,10 +165,11 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted)}
 (function(){
 const IG="https://www.instagram.com/";
 const SECTIONS=[
- {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Aerial footage made for brands, agencies and real-estate launches on the North Coast."},
+ {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Aerial films for brands, agencies and real-estate launches across the North Coast and Cairo."},
+ {id:"events",label:"Events",eyebrow:"Nights, festivals & club days",title:"Events",blurb:"Concerts, beach parties and club events, filmed from the crowd and from the air."},
  {id:"upper",label:"Luxor & Aswan",eyebrow:"Upper Egypt · drone series",title:"Luxor & Aswan",blurb:"Feluccas, temples and Nile cruisers, filmed along the river from Luxor to Kom Ombo."},
  {id:"alex",label:"Alexandria",eyebrow:"Mediterranean · drone series · 2024",title:"Alexandria",blurb:"The Corniche, the Bibliotheca and Stanley Bridge, filmed from above in October and November 2024."},
- {id:"aerial",label:"Egypt from above",eyebrow:"Landmarks & cities",title:"Egypt From Above",blurb:"The Pyramids, the Fayoum desert at sunset, and the monorail Cairo is building next."},
+ {id:"aerial",label:"Egypt from above",eyebrow:"Landmarks & cities",title:"Egypt From Above",blurb:"The Pyramids, New Alamein, the Fayoum desert and the railways Egypt is building next."},
  {id:"coast",label:"Coast & nature",eyebrow:"Light & water",title:"Coast & Nature",blurb:"Sea, sky and night lights, shot slow and quiet."},
  {id:"misseco",label:"Miss Eco International",eyebrow:"Event coverage · 2024",title:"Miss Eco International",blurb:"Portraits and film from the Miss Eco International 2024 pageant, shot across Egypt."}
 ];
@@ -181,7 +182,21 @@ const ITEMS=[
  {id:"alamein",cat:"commercial",code:"reel/DZxk1JKCgKo",title:"New Alamein City",who:"Client: Counsel Masters",place:"New Alamein",geo:"30.83°N 28.95°E",date:"Jun 2026",...V("alamein")},
  {id:"emaar",cat:"commercial",title:"Belle Vie, The Beauty of Everyday Life",who:"Client: Emaar Misr",place:"Belle Vie, West Cairo",geo:"",date:"2026",...V("emaar")},
  {id:"poseidon2",cat:"commercial",code:"reel/DUi8HlBgpNq",title:"Poseidon at Marassi",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",...V("poseidon2")},
- {id:"poseidon1",cat:"commercial",code:"reel/DUg2u4rAvu3",title:"Poseidon, Aerial Identity",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",kind:"photo",...P("poseidon1-poster.jpg")},
+ {id:"poseidon1",cat:"commercial",title:"Poseidon, Aerial Identity",who:"Agency: D21 · Client: Poseidon",place:"Marassi",geo:"30.98°N 28.74°E",date:"Feb 2026",...V("poseidon1")},
+ {id:"gonorth",cat:"commercial",title:"North Square, Go North",who:"Client: Counsel Masters",place:"New Alamein",geo:"30.83°N 28.95°E",date:"2024",...V("gonorth")},
+ {id:"northsq",cat:"commercial",title:"North Square Opening Night",who:"Client: Counsel Masters",place:"New Alamein",geo:"30.83°N 28.95°E",date:"2024",...V("northsq")},
+ {id:"marassinight",cat:"commercial",title:"Marassi by Night",who:"Client: Emaar Misr",place:"Marassi",geo:"30.98°N 28.74°E",date:"2025",...V("marassinight")},
+ {id:"mojito",cat:"commercial",title:"The Mojito Experience",who:"Hospitality campaign",place:"North Coast",geo:"",date:"2024",...V("mojito")},
+ {id:"alexwest",cat:"commercial",title:"Alex West, Life by the Sea",who:"Client: Alex West",place:"Alexandria",geo:"",date:"2025",...V("alexwest")},
+ {id:"summer",cat:"commercial",title:"Your Summer Story",who:"Summer campaign",place:"North Coast",geo:"",date:"2026",...V("summer")},
+ {id:"resort",cat:"commercial",title:"Resort Life",who:"Beach resort campaign",place:"North Coast",geo:"",date:"2026",...V("resort")},
+ {id:"port",cat:"commercial",title:"Port & Logistics",who:"Corporate film",place:"Egypt",geo:"",date:"2024",...V("port")},
+ {id:"awcfest",cat:"events",title:"Alex West Club Family Day",who:"Client: Alex West Club",place:"Alexandria",geo:"",date:"2024",...V("awcfest")},
+ {id:"awcolympics",cat:"events",title:"Alex West Club Olympics",who:"Client: Alex West Club",place:"Alexandria",geo:"",date:"2024",...V("awcolympics")},
+ {id:"beitward",cat:"events",title:"Beit Ward × Bargila Night",who:"Event coverage",place:"North Coast",geo:"",date:"2024",...V("beitward")},
+ {id:"solbeach",cat:"events",title:"&ME at Sol Beach",who:"Concert coverage",place:"North Coast",geo:"",date:"2025",...V("solbeach")},
+ {id:"djnight",cat:"events",title:"Beach Party Night",who:"Event coverage",place:"North Coast",geo:"",date:"2025",...V("djnight")},
+ {id:"festival",cat:"events",title:"Night Festival from Above",who:"Drone event coverage",place:"North Coast",geo:"",date:"2025",...V("festival")},
  {id:"nilesail",cat:"upper",code:"reel/DfIqIuci_Dx",title:"Sailing Through History",who:"Feluccas on the Nile",place:"Luxor",geo:"25.69°N 32.64°E",date:"Oct 2026",...V("nile-sail")},
  {id:"temples",cat:"upper",title:"Luxor Temples",who:"Drone reel",place:"Luxor",geo:"25.70°N 32.64°E",date:"Oct 2026",...V("luxor-temples")},
  {id:"komombo",cat:"upper",title:"Kom Ombo on the Nile",who:"Drone reel",place:"Aswan",geo:"24.45°N 32.93°E",date:"Oct 2026",...V("aswan-kom")},
@@ -198,6 +213,9 @@ const ITEMS=[
  {id:"alex-stanley3",cat:"alex",title:"Stanley at Sunset",who:"Drone photo",place:"Alexandria",geo:"31.24°N 29.96°E",date:"Nov 2024",kind:"photo",...P("alex-stanley3.jpg")},
  {id:"pyramids",cat:"aerial",code:"reel/DXmoYGuAvyZ",title:"Flying Over the History",who:"Pyramids & Grand Egyptian Museum",place:"Giza",geo:"29.98°N 31.13°E",date:"Apr 2026",...V("pyramids")},
  {id:"fayoum",cat:"aerial",title:"Fayoum Desert Convoy",who:"Drone reel · sunset safari",place:"Fayoum",geo:"29.31°N 30.84°E",date:"2026",...V("fayoum")},
+ {id:"newalamein",cat:"aerial",title:"New Alamein from Above",who:"Drone film",place:"New Alamein",geo:"30.83°N 28.95°E",date:"2024",...V("newalamein")},
+ {id:"alameinsunset",cat:"aerial",title:"New Alamein at Sunset",who:"Drone reel",place:"New Alamein",geo:"30.83°N 28.95°E",date:"2025",...V("alameinsunset")},
+ {id:"train",cat:"aerial",title:"High-Speed Rail Through the Desert",who:"Infrastructure",place:"Egypt",geo:"",date:"2024",...V("train")},
  {id:"monorail1",cat:"aerial",code:"reel/DYxdy4dCDre",title:"Monorail Era Officially Started",who:"Infrastructure",place:"Cairo",geo:"30.04°N 31.24°E",date:"May 2026",...V("monorail1")},
  {id:"monorail2",cat:"aerial",code:"reel/DZj4fu8Cn8c",title:"A New View of Tomorrow",who:"Monorail construction",place:"Cairo",geo:"30.04°N 31.24°E",date:"Jun 2026",...V("monorail2")},
  {id:"marassi",cat:"coast",code:"p/DYZ9W18Ashz",title:"Marassi at Night",who:"Photo series",place:"Marassi",geo:"30.98°N 28.74°E",date:"May 2026",kind:"photo",...P("marassi-poster.jpg")},
@@ -245,7 +263,7 @@ function render(){
    <div class="tag"><p>Visuals with a different perspective. Drone shots and short films from across Egypt.</p>
     <div class="services"><span>Video production</span><span>Creative films</span><span>Drone shots</span></div></div>
    <figure class="hero-img" style="margin-inline:0;margin-bottom:0"><img src="${U("luxor-drone.jpg")}" alt="Sunset over the Nile at Luxor with feluccas and a cruise ship, shot by drone"><figcaption class="mono">The Nile at Luxor · sunset</figcaption></figure>
-   <div class="stats"><div><strong>${reels}</strong><span class="mono">Films & reels</span></div><div><strong>${photos}</strong><span class="mono">Photo works</span></div><div><strong>3</strong><span class="mono">Brand clients</span></div><div><strong>794</strong><span class="mono">Followers</span></div></div>
+   <div class="stats"><div><strong>${reels}</strong><span class="mono">Films & reels</span></div><div><strong>${photos}</strong><span class="mono">Photo works</span></div><div><strong>5</strong><span class="mono">Brand clients</span></div><div><strong>794</strong><span class="mono">Followers</span></div></div>
   </div></div>
   <div class="filters"><div class="wrap" role="toolbar" aria-label="Filter work">
    <button class="chip" type="button" data-f="all" aria-pressed="true">All work</button>
