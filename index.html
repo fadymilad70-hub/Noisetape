@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Noise Tape — Drone Films & Visual Stories from Egypt</title>
-<meta name="description" content="Noise Tape: drone cinematography, brand films and event coverage across Egypt.">
-<meta property="og:title" content="Noise Tape — Drone Films from Egypt">
+<title>Noise Tape — Event Coverage & Drone Films in Egypt</title>
+<meta name="description" content="Noise Tape: event coverage, drone filming and brand films across Egypt.">
+<meta property="og:title" content="Noise Tape — Event Coverage & Drone Films">
 <meta property="og:image" content="m/hero-luxor.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
@@ -49,14 +49,15 @@ a{color:inherit}
 .hero{position:relative;height:min(100vh,940px);min-height:600px;overflow:hidden;background:#000}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);animation:drift 20s ease-out forwards}
 @keyframes drift{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.5) 0%,rgba(8,12,20,0) 22%,rgba(8,12,20,0) 55%,rgba(8,12,20,.72) 84%,rgba(17,23,38,1) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.6) 0%,rgba(8,12,20,.25) 30%,rgba(8,12,20,0) 50%,rgba(8,12,20,.72) 84%,rgba(17,23,38,1) 100%)}
 .hero-copy{position:absolute;left:0;right:0;bottom:78px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
-.center-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;margin:0;text-align:center;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;font-size:clamp(40px,6.6vw,96px);text-shadow:0 2px 6px rgba(0,0,0,.35),0 6px 40px rgba(0,0,0,.55);padding-inline:16px}
+.center-t{position:absolute;left:0;right:0;top:clamp(110px,17vh,170px);z-index:3;text-align:center;padding-inline:16px;display:flex;flex-direction:column;align-items:center;gap:16px;text-shadow:0 2px 6px rgba(0,0,0,.3),0 6px 34px rgba(0,0,0,.45)}
+.center-t h1{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;font-size:clamp(38px,5.6vw,84px)}
 .center-t em{font-style:italic;color:var(--gold)}
+.ct-name,.ct-sub{font:500 12px var(--body);letter-spacing:.32em;text-transform:uppercase;color:rgba(242,244,248,.85)}
+.ct-sub{letter-spacing:.26em;color:rgba(242,244,248,.78)}
 .kick{display:flex;align-items:center;gap:14px;font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase;color:rgba(242,244,248,.85);margin-bottom:26px}
 .kick .rule{width:40px;height:1px;background:rgba(242,244,248,.7)}
-.hero h1{margin:0;font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;font-size:clamp(22px,4.3vw,62px);white-space:nowrap}
-.hero h1 em{font-style:italic;color:var(--gold)}
 .hero-copy p{margin:0;max-width:42ch;color:rgba(242,244,248,.78);font-size:clamp(15px,1.25vw,17px);line-height:1.65}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .btn.blue{background:var(--blue);color:#fff;border-radius:4px;padding:14px 24px}
@@ -78,7 +79,7 @@ a{color:inherit}
 .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:rgba(242,244,248,.14);backdrop-filter:blur(6px)}
 .mark svg{width:20px;height:20px}
 .top nav a.on{color:var(--ink);font-weight:600}
-@media (max-width:640px){.hero-copy{bottom:64px;flex-direction:column;align-items:stretch}.hero::after{background:linear-gradient(180deg,rgba(8,12,20,.5) 0%,rgba(8,12,20,0) 25%,rgba(8,12,20,0) 45%,rgba(8,12,20,.75) 72%,rgba(17,23,38,1) 100%)}.center-t{top:38%}.hero-cta{flex-direction:column;align-items:stretch;gap:6px}.hero-cta .btn{justify-content:center}.spec,.tc{display:none}.kick{font-size:10px;letter-spacing:.2em}}
+@media (max-width:640px){.hero-copy{bottom:64px;flex-direction:column;align-items:stretch}.hero::after{background:linear-gradient(180deg,rgba(8,12,20,.5) 0%,rgba(8,12,20,0) 25%,rgba(8,12,20,0) 45%,rgba(8,12,20,.75) 72%,rgba(17,23,38,1) 100%)}.center-t{top:118px;gap:12px}.ct-name,.ct-sub{font-size:10px;letter-spacing:.22em}.hero-cta{flex-direction:column;align-items:stretch;gap:6px}.hero-cta .btn{justify-content:center}.spec,.tc{display:none}.kick{font-size:10px;letter-spacing:.2em}}
 /* clients */
 .clients{border-bottom:1px solid var(--line)}
 .clients .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;padding-block:30px}
@@ -188,8 +189,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 (function(){
 const IG="https://www.instagram.com/";
 const SECTIONS=[
- {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Drone films for brands, agencies and real-estate launches across the North Coast and Cairo."},
- {id:"events",label:"Events",eyebrow:"Nights, festivals & club days",title:"Events",blurb:"Concerts, beach parties and club events, filmed from the crowd and from the air."},
+ {id:"commercial",label:"Commercial",eyebrow:"Client work",title:"Commercial",blurb:"Event coverage, drone filming and brand films for developers, agencies and venues across the North Coast and Cairo."},
+ {id:"events",label:"Events",eyebrow:"Event coverage",title:"Events",blurb:"Full event coverage for concerts, beach parties, openings and club days, from the crowd and from the air."},
  {id:"nightlife",label:"Nightlife parties @sahel",eyebrow:"Folder",title:"Nightlife parties @sahel",blurb:"Big summer nights on the North Coast, from the dance floor and from the drone.",folder:true,cover:"m/solbeach-poster.jpg"},
  {id:"andme",label:"&ME - Marassi",eyebrow:"Folder · 33 photos",title:"&ME - Marassi",blurb:"The &ME set in Marassi, from golden hour to the last track: stage, crowd and drone shots.",folder:true,album:true,cover:"m/andme/andme-01-t.jpg"},
  {id:"upper",label:"Luxor & Aswan",eyebrow:"Upper Egypt · drone series",title:"Luxor & Aswan",blurb:"Feluccas, temples and Nile cruisers, filmed along the river from Luxor to Kom Ombo."},
@@ -317,23 +318,23 @@ function render(){
    <nav><a class="hide-s on" href="#top">Home</a><a class="hide-s" href="#work">Work</a><a class="hide-s" href="#collections">Collections</a><a class="hide-s" href="#contact">Contact</a><a class="btn ghost" href="https://wa.me/201204694861" target="_blank" rel="noopener">Start A Project</a></nav></div></header>
   <section class="hero" id="top">
    <img src="m/hero-luxor.jpg" alt="Sunset over the Nile at Luxor with feluccas and a Nile cruiser, shot by drone">
-   <h1 class="center-t">Capture The <em>Energy</em></h1>
-   <div class="hero-copy wrap">    <p>Cinematic drone films, brand content and event coverage for developers, hospitality brands and agencies across Egypt.</p>
+   <div class="center-t"><span class="ct-name">Noise Tape</span><h1>Capture The <em>Energy</em></h1><span class="ct-sub">Event Coverage · Drone Filming · Brand Films</span></div>
+   <div class="hero-copy wrap">    <p>Event coverage, drone filming and brand films for concerts, parties, launches, developers and hospitality brands across Egypt.</p>
     <div class="hero-cta"><a class="btn blue" href="#work">Explore Our Work</a><a class="btn text" href="#contact">Start A Project</a></div></div>
    <div class="hero-foot wrap mono" aria-hidden="true"><span class="rec"><b></b>REC<span class="tc" id="tc">00:00:00:00</span><span class="spec">4K · 24 FPS · ISO 100</span></span><a class="scroll" href="#collections">Scroll <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1v10M2 7l4 4 4-4"/></svg></a></div>
   </section>
   <section class="clients" aria-label="Selected clients"><div class="wrap"><span class="mono">Selected clients</span><ul>${CLIENTS.map(c=>`<li>${c}</li>`).join("")}</ul></div></section>
-  <section class="block wrap" id="collections"><div class="head"><div><span class="mono">Collections</span><h2 class="disp">Our <em>Folders</em></h2></div><p>Full photo albums and party nights, kept together.</p></div>
+  <section class="block wrap" id="collections"><div class="head"><div><span class="mono">Collections</span><h2 class="disp">Our <em>Folders</em></h2></div><p>Full event coverage, from photo albums to party nights.</p></div>
    <div class="fwrap">${folders.map(s=>{const n=ITEMS.filter(i=>i.cat===s.id);const v=n.filter(i=>i.prev).length;return `<button class="fcard" type="button" data-folder="${s.id}"><img src="${esc(n[0].poster)}" alt="" loading="lazy"><span class="ftab mono">${FOLDER}Folder</span><span class="fmeta"><strong>${esc(s.title)}</strong><span class="mono">${v?v+" videos":n.length+" photos"}</span></span></button>`}).join("")}</div></section>
   <div id="work" style="height:clamp(64px,8vw,110px)"></div>
   <nav class="tabs" aria-label="Filter work"><div class="wrap"><button class="tab" type="button" data-f="all" aria-pressed="true">All work</button>${work.map(s=>`<button class="tab" type="button" data-f="${s.id}" aria-pressed="false">${esc(s.label)}<sup>${ITEMS.filter(i=>i.cat===s.id).length}</sup></button>`).join("")}</div></nav>
   <main>${work.map(sec).join("")}</main>
   <section class="contact" id="contact"><div class="wrap"><span class="mono" style="color:var(--gold);display:block;margin-bottom:18px">Contact</span>
    <h2 class="disp">Let’s Film Your <em>Next Project</em></h2>
-   <p>Drone coverage, brand films and event videos anywhere in Egypt. Send the date, the location and what you need.</p>
+   <p>Event coverage, drone filming and brand films anywhere in Egypt. Send the date, the location and what you need.</p>
    <div class="crow"><a class="btn solid" href="https://wa.me/201204694861" target="_blank" rel="noopener">WhatsApp</a><a class="btn line" href="tel:+201204694861">Call</a><a class="btn line" href="https://www.instagram.com/noise.tape/" target="_blank" rel="noopener">Instagram</a></div>
    <div class="cinfo"><div><span class="mono">Phone / WhatsApp</span><strong id="c-phone">0120 469 4861</strong><button class="copy" type="button" data-copy="01204694861">Copy number</button></div><div><span class="mono">Instagram</span><strong>@noise.tape</strong></div></div></div></section>
-  <footer><div class="wrap mono"><span>© Noise Tape</span><span>Drone · Film · Photo</span></div></footer>`;
+  <footer><div class="wrap mono"><span>© Noise Tape</span><span>Event Coverage · Drone · Brand Films</span></div></footer>`;
   document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const t=b.dataset.copy,lbl=b.textContent;const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent=lbl,1500)};try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("c-phone"));const s=getSelection();s.removeAllRanges();s.addRange(r)})}catch(e){}});
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".tab").forEach(c=>c.setAttribute("aria-pressed",c===b));document.querySelectorAll("section.cat").forEach(s=>{s.hidden=!(filter==="all"||s.dataset.cat===filter)});document.getElementById("work").scrollIntoView({behavior:"smooth"})});
   document.querySelectorAll(".fcard").forEach(b=>b.onclick=()=>openFolder(b.dataset.folder));
