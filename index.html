@@ -49,14 +49,16 @@ a{color:inherit}
 .hero{position:relative;height:min(100vh,940px);min-height:600px;overflow:hidden;background:#000}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);animation:drift 20s ease-out forwards}
 @keyframes drift{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,20,.78) 0%,rgba(8,12,20,.45) 38%,rgba(8,12,20,0) 70%),linear-gradient(180deg,rgba(8,12,20,.5) 0%,rgba(8,12,20,0) 22%,rgba(8,12,20,0) 62%,rgba(17,23,38,1) 100%)}
-.hero-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);z-index:3}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.5) 0%,rgba(8,12,20,0) 22%,rgba(8,12,20,0) 55%,rgba(8,12,20,.72) 84%,rgba(17,23,38,1) 100%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:78px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.center-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;margin:0;text-align:center;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;font-size:clamp(40px,6.6vw,96px);text-shadow:0 2px 6px rgba(0,0,0,.35),0 6px 40px rgba(0,0,0,.55);padding-inline:16px}
+.center-t em{font-style:italic;color:var(--gold)}
 .kick{display:flex;align-items:center;gap:14px;font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase;color:rgba(242,244,248,.85);margin-bottom:26px}
 .kick .rule{width:40px;height:1px;background:rgba(242,244,248,.7)}
 .hero h1{margin:0;font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;font-size:clamp(22px,4.3vw,62px);white-space:nowrap}
 .hero h1 em{font-style:italic;color:var(--gold)}
-.hero-copy p{margin:26px 0 0;max-width:42ch;color:rgba(242,244,248,.78);font-size:clamp(15px,1.25vw,17px);line-height:1.65}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:34px}
+.hero-copy p{margin:0;max-width:42ch;color:rgba(242,244,248,.78);font-size:clamp(15px,1.25vw,17px);line-height:1.65}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .btn.blue{background:var(--blue);color:#fff;border-radius:4px;padding:14px 24px}
 .btn.blue:hover{background:#3C7BD0}
 .btn.text{padding:14px 0;color:var(--ink);border-radius:0}
@@ -76,7 +78,7 @@ a{color:inherit}
 .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:rgba(242,244,248,.14);backdrop-filter:blur(6px)}
 .mark svg{width:20px;height:20px}
 .top nav a.on{color:var(--ink);font-weight:600}
-@media (max-width:640px){.hero-copy{top:auto;bottom:96px;transform:none}.hero::after{background:linear-gradient(180deg,rgba(8,12,20,.55) 0%,rgba(8,12,20,.1) 30%,rgba(8,12,20,.55) 60%,rgba(17,23,38,1) 100%)}.hero-cta{flex-direction:column;align-items:stretch;gap:6px}.hero-cta .btn{justify-content:center}.spec,.tc{display:none}.kick{font-size:10px;letter-spacing:.2em}}
+@media (max-width:640px){.hero-copy{bottom:64px;flex-direction:column;align-items:stretch}.hero::after{background:linear-gradient(180deg,rgba(8,12,20,.5) 0%,rgba(8,12,20,0) 25%,rgba(8,12,20,0) 45%,rgba(8,12,20,.75) 72%,rgba(17,23,38,1) 100%)}.center-t{top:38%}.hero-cta{flex-direction:column;align-items:stretch;gap:6px}.hero-cta .btn{justify-content:center}.spec,.tc{display:none}.kick{font-size:10px;letter-spacing:.2em}}
 /* clients */
 .clients{border-bottom:1px solid var(--line)}
 .clients .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;padding-block:30px}
@@ -315,8 +317,8 @@ function render(){
    <nav><a class="hide-s on" href="#top">Home</a><a class="hide-s" href="#work">Work</a><a class="hide-s" href="#collections">Collections</a><a class="hide-s" href="#contact">Contact</a><a class="btn ghost" href="https://wa.me/201204694861" target="_blank" rel="noopener">Start A Project</a></nav></div></header>
   <section class="hero" id="top">
    <img src="m/hero-luxor.jpg" alt="Sunset over the Nile at Luxor with feluccas and a Nile cruiser, shot by drone">
-   <div class="hero-copy wrap">    <h1>Drone Films &amp; <em>Visual Stories</em></h1>
-    <p>Cinematic drone films, brand content and event coverage for developers, hospitality brands and agencies across Egypt.</p>
+   <h1 class="center-t">Capture The <em>Energy</em></h1>
+   <div class="hero-copy wrap">    <p>Cinematic drone films, brand content and event coverage for developers, hospitality brands and agencies across Egypt.</p>
     <div class="hero-cta"><a class="btn blue" href="#work">Explore Our Work</a><a class="btn text" href="#contact">Start A Project</a></div></div>
    <div class="hero-foot wrap mono" aria-hidden="true"><span class="rec"><b></b>REC<span class="tc" id="tc">00:00:00:00</span><span class="spec">4K · 24 FPS · ISO 100</span></span><a class="scroll" href="#collections">Scroll <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1v10M2 7l4 4 4-4"/></svg></a></div>
   </section>
