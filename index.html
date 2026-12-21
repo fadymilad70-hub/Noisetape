@@ -51,9 +51,10 @@ a{color:inherit}
 @keyframes drift{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.6) 0%,rgba(8,12,20,.25) 30%,rgba(8,12,20,0) 50%,rgba(8,12,20,.72) 84%,rgba(17,23,38,1) 100%)}
 .hero-copy{position:absolute;left:0;right:0;bottom:78px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
-.center-t{position:absolute;left:0;right:0;top:clamp(78px,10.5vh,112px);z-index:3;text-align:center;padding-inline:16px;display:flex;flex-direction:column;align-items:center;gap:16px;text-shadow:0 2px 6px rgba(0,0,0,.3),0 6px 34px rgba(0,0,0,.45)}
+.center-t{position:absolute;left:0;right:0;top:clamp(78px,10.5vh,112px);z-index:3;text-align:center;padding-inline:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-shadow:0 2px 6px rgba(0,0,0,.3),0 6px 34px rgba(0,0,0,.45)}
 .center-t h1{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;font-size:clamp(34px,4.9vw,74px)}
 .center-t em{font-style:italic;color:var(--gold)}
+.ct-tag{margin:0;font-family:var(--body);font-size:clamp(15px,1.25vw,17px);color:rgba(242,244,248,.88)}
 .ct-name,.ct-sub{font:500 12px var(--body);letter-spacing:.32em;text-transform:uppercase;color:rgba(242,244,248,.85)}
 .ct-sub{letter-spacing:.26em;color:rgba(242,244,248,.78)}
 .kick{display:flex;align-items:center;gap:14px;font:500 11px var(--body);letter-spacing:.24em;text-transform:uppercase;color:rgba(242,244,248,.85);margin-bottom:26px}
@@ -318,7 +319,7 @@ function render(){
    <nav><a class="hide-s on" href="#top">Home</a><a class="hide-s" href="#work">Work</a><a class="hide-s" href="#collections">Collections</a><a class="hide-s" href="#contact">Contact</a><a class="btn ghost" href="https://wa.me/201204694861" target="_blank" rel="noopener">Start A Project</a></nav></div></header>
   <section class="hero" id="top">
    <img src="m/hero-luxor.jpg" alt="Sunset over the Nile at Luxor with feluccas and a Nile cruiser, shot by drone">
-   <div class="center-t"><h1>Capture The <em>Energy</em></h1></div>
+   <div class="center-t"><h1>Capture The <em>Energy</em></h1><p class="ct-tag">High-End Visuals. No Drama</p></div>
    <div class="hero-copy wrap">    <p>Event coverage, drone filming and brand films for concerts, parties, launches, developers and hospitality brands across Egypt.</p>
     <div class="hero-cta"><a class="btn blue" href="#work">Explore Our Work</a><a class="btn text" href="#contact">Start A Project</a></div></div>
    <div class="hero-foot wrap mono" aria-hidden="true"><span class="rec"><b></b>REC<span class="tc" id="tc">00:00:00:00</span><span class="spec">4K · 24 FPS · ISO 100</span></span><a class="scroll" href="#collections">Scroll <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1v10M2 7l4 4 4-4"/></svg></a></div>
